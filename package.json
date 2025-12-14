@@ -1,0 +1,218 @@
+{
+  "name": "api-client",
+  "displayName": "API Client",
+  "description": "A Postman-like API testing tool for HTTP, GraphQL, and WebSocket requests inside VS Code",
+  "version": "1.0.0",
+  "publisher": "sudarshan",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Testing",
+    "Other",
+    "Development"
+  ],
+  "keywords": [
+    "api",
+    "rest",
+    "graphql",
+    "websocket",
+    "testing",
+    "postman",
+    "http",
+    "client"
+  ],
+  "icon": "media/icon.png",
+  "activationEvents": [
+    "onCommand:apiClient.open",
+    "onCommand:apiClient.openFromUrl",
+    "onCommand:apiClient.import",
+    "onCommand:apiClient.export"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "apiClient.open",
+        "title": "API Client: Open"
+      },
+      {
+        "command": "apiClient.openFromUrl",
+        "title": "API Client: Open from URL"
+      },
+      {
+        "command": "apiClient.import",
+        "title": "API Client: Import Collection"
+      },
+      {
+        "command": "apiClient.export",
+        "title": "API Client: Export Collection"
+      },
+      {
+        "command": "apiClient.sendRequest",
+        "title": "API Client: Send Current Request"
+      },
+      {
+        "command": "apiClient.newRequest",
+        "title": "API Client: New Request"
+      },
+      {
+        "command": "apiClient.newCollection",
+        "title": "API Client: New Collection"
+      },
+      {
+        "command": "apiClient.newEnvironment",
+        "title": "API Client: New Environment"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "apiClient.open",
+          "when": "true"
+        },
+        {
+          "command": "apiClient.openFromUrl",
+          "when": "true"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "apiClient.openFromUrl",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "API Client",
+      "properties": {
+        "apiClient.maxHistoryItems": {
+          "type": "number",
+          "default": 100,
+          "description": "Maximum number of history items to keep"
+        },
+        "apiClient.timeout": {
+          "type": "number",
+          "default": 30000,
+          "description": "Request timeout in milliseconds"
+        },
+        "apiClient.followRedirects": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to follow redirects"
+        },
+        "apiClient.validateSSL": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to validate SSL certificates"
+        },
+        "apiClient.proxy": {
+          "type": "string",
+          "default": "",
+          "description": "Proxy URL for requests"
+        },
+        "apiClient.defaultHeaders": {
+          "type": "object",
+          "default": {
+            "User-Agent": "API-Client/1.0.0",
+            "Accept": "application/json"
+          },
+          "description": "Default headers to include in all requests"
+        },
+        "apiClient.codeSnippetLanguage": {
+          "type": "string",
+          "default": "javascript",
+          "enum": [
+            "javascript",
+            "typescript",
+            "python",
+            "curl",
+            "powershell",
+            "http"
+          ],
+          "description": "Default language for code snippets"
+        },
+        "apiClient.autoSaveRequests": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically save requests to history"
+        },
+        "apiClient.prettyPrintJSON": {
+          "type": "boolean",
+          "default": true,
+          "description": "Pretty print JSON responses"
+        },
+        "apiClient.theme": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "dark",
+            "light"
+          ],
+          "description": "Theme for the API Client UI"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "apiClient.sendRequest",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "webviewId == 'apiClient.panel'"
+      },
+      {
+        "command": "apiClient.newRequest",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n",
+        "when": "webviewId == 'apiClient.panel'"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext .ts,.tsx",
+    "test": "vscode-test",
+    "build": "npm run compile && vsce package"
+  },
+  "devDependencies": {
+    "@types/crypto-js": "^4.2.2",
+    "@types/form-data": "^2.2.1",
+    "@types/js-yaml": "^4.0.9",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/uuid": "^10.0.0",
+    "@types/vscode": "^1.107.0",
+    "@types/ws": "^8.18.1",
+    "@typescript-eslint/eslint-plugin": "^8.48.1",
+    "@typescript-eslint/parser": "^8.48.1",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "crypto-js": "^4.2.0",
+    "form-data": "^4.0.5",
+    "graphql": "^16.12.0",
+    "js-yaml": "^4.1.1",
+    "jsonwebtoken": "^9.0.3",
+    "oauth-1.0a": "^2.2.6",
+    "uuid": "^10.0.0",
+    "ws": "^8.18.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sudarshan/api-client.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sudarshan/api-client/issues"
+  },
+  "homepage": "https://github.com/sudarshan/api-client#readme",
+  "license": "MIT"
+}
